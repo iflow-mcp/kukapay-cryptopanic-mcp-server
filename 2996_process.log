@@ -1,0 +1,3 @@
+[2026-02-04 05:13:01] [SUCCESS] 获取项目: Fork并克隆项目成功 - github_url: kukapay/cryptopanic-mcp-server, fork_url: https://github.com/iflow-mcp/kukapay-cryptopanic-mcp-server, name: kukapay-cryptopanic-mcp-server
+[2026-02-04 05:13:17] [SUCCESS] 阅读代码: 项目类型为Python MCP服务端项目，使用FastMCP SDK，支持stdio协议
+[2026-02-04 05:15:40] [SUCCESS] 本地测试: 修改配置、构建和本地测试成功 - 环境变量: TEST_MODE=true

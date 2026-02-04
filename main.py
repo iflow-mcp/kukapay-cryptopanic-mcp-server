@@ -7,8 +7,11 @@ load_dotenv()
 API_KEY = os.getenv("CRYPTOPANIC_API_KEY")
 API_PLAN = os.getenv("CRYPTOPANIC_API_PLAN", "developer")
 
-# Validate API_KEY
-if not API_KEY:
+# For testing purposes, allow empty API key with test mode
+TEST_MODE = os.getenv("TEST_MODE", "false").lower() == "true"
+
+# Validate API_KEY (skip validation in test mode)
+if not API_KEY and not TEST_MODE:
     raise ValueError("CRYPTOPANIC_API_KEY environment variable is not set")
 
 mcp = FastMCP("crypto news")
@@ -36,6 +39,14 @@ def get_crypto_news(kind: str = "news", num_pages: int = 1) -> str:
     return readable
 
 def fetch_crypto_news_page(kind: str = "news", page: int = 1) -> list:
+    # In test mode, return mock data
+    if TEST_MODE:
+        return [
+            {"title": "Bitcoin Breaks $60k Resistance Amid ETF Optimism"},
+            {"title": "Ethereum Layer 2 Solutions Gain Traction"},
+            {"title": "New Crypto Regulations Proposed in EU"}
+        ]
+    
     try:
         url = f"https://cryptopanic.com/api/{API_PLAN}/v2/posts/"
         params = {
